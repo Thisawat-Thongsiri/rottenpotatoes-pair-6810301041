@@ -3,7 +3,6 @@ package th.ac.cdti.rottenpotatoes.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import domain.Rating;
 import org.junit.jupiter.api.Test;
 
 class RatingTest {

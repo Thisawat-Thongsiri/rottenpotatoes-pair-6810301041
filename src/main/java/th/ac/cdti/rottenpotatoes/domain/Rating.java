@@ -1,4 +1,4 @@
-package domain;
+package th.ac.cdti.rottenpotatoes.domain;
 
 public enum Rating {
     G("G"),
