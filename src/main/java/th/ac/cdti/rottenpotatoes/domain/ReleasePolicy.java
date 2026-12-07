@@ -4,45 +4,44 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 /**
- * The release rules of Rotten Potatoes that depend on the release date.
- *
- * <p>A rating is required for every movie released on or after 1 November 1968, the day the MPAA
- * rating system started. Movies released before that day may be shown without a rating. The other
- * release rule, release year 1930 or later, belongs to {@link Movie} and is not repeated here.
- *
- * <p>This class has no state; all methods are pure functions of their arguments.
+ * Policy rules governing MPAA rating requirements based on a movie's release date.
  */
 public final class ReleasePolicy {
 
-  /** First day on which a rating is required. */
+  /** The effective start date of the MPAA film rating system (1 November 1968). */
   public static final LocalDate MPAA_START = LocalDate.of(1968, 11, 1);
 
-  private ReleasePolicy() {}
-
-  /**
-   * Tells whether a movie released on this date must carry a rating.
-   *
-   * @param releaseDate the release date of the movie
-   * @return {@code true} if and only if {@code releaseDate} is on or after 1 November 1968
-   *     ({@link #MPAA_START}), and {@code false} if before that date
-   * @throws NullPointerException if {@code releaseDate} is {@code null}
-   */
-  public static boolean requiresRating(LocalDate releaseDate) {
-    Objects.requireNonNull(releaseDate, "releaseDate");
-    return false; // stub
+  private ReleasePolicy() {
+    // Utility class
   }
 
   /**
-   * Tells whether a movie with this release date and rating satisfies the policy.
+   * Determines whether a movie released on the given date requires an MPAA rating.
    *
-   * @param releaseDate the release date of the movie
-   * @param rating the rating of the movie, or {@code null} if the movie has no rating
-   * @return {@code true} when {@code rating} is non-null or when {@code releaseDate} does not
-   *     require a rating
+   * @param releaseDate the movie's release date (must not be null)
+   * @return {@code true} if {@code releaseDate} is on or after {@link #MPAA_START}, {@code false}
+   *     otherwise
+   * @throws NullPointerException if {@code releaseDate} is {@code null}
+   */
+  public static boolean requiresRating(LocalDate releaseDate) {
+    Objects.requireNonNull(releaseDate, "releaseDate must not be null");
+    return !releaseDate.isBefore(MPAA_START);
+  }
+
+  /**
+   * Determines whether a movie with the given release date and rating is allowed under policy.
+   *
+   * @param releaseDate the movie's release date (must not be null)
+   * @param rating the movie's MPAA rating, or {@code null} if unrated
+   * @return {@code true} if released before {@link #MPAA_START}, or if rated on or after {@link
+   *     #MPAA_START}; {@code false} otherwise
    * @throws NullPointerException if {@code releaseDate} is {@code null}
    */
   public static boolean isAllowed(LocalDate releaseDate, Rating rating) {
-    Objects.requireNonNull(releaseDate, "releaseDate");
-    return false; // stub
+    Objects.requireNonNull(releaseDate, "releaseDate must not be null");
+    if (!requiresRating(releaseDate)) {
+      return true;
+    }
+    return rating != null;
   }
 }
