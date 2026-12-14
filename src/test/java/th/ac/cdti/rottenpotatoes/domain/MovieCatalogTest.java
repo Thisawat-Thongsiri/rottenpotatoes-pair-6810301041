@@ -1,6 +1,7 @@
 package th.ac.cdti.rottenpotatoes.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -50,5 +51,40 @@ class MovieCatalogTest {
     @Test
     void findByTitleIsEmptyWhenMissing() {
         assertThat(catalog.findByTitle("Nope")).isEmpty();
+    }
+
+    @Test
+    void findByRatingReturnsMatchingMoviesInCatalogueOrder() {
+        MovieCatalog orderedCatalog =
+                new MovieCatalog(
+                        List.of(
+                                new Movie("Zebra", Rating.R, "", LocalDate.of(1990, 1, 1)),
+                                new Movie("Alpha", Rating.G, "", LocalDate.of(1991, 1, 1)),
+                                new Movie("Mango", Rating.R, "", LocalDate.of(1992, 1, 1))));
+
+        assertThat(orderedCatalog.findByRating(Rating.R))
+                .extracting(Movie::title)
+                .containsExactly("Zebra", "Mango");
+    }
+
+    @Test
+    void findByRatingReturnsEmptyListWhenNoMatch() {
+        assertThat(catalog.findByRating(Rating.NC17)).isEmpty();
+    }
+
+    @Test
+    void findByRatingThrowsNullPointerExceptionNamingParameterWhenRatingIsNull() {
+        assertThatThrownBy(() -> catalog.findByRating(null))
+                .isInstanceOf(NullPointerException.class)
+                .hasMessageContaining("rating");
+    }
+
+    @Test
+    void findByRatingResultIsUnmodifiable() {
+        List<Movie> result = catalog.findByRating(Rating.R);
+        Movie extra = new Movie("Extra", Rating.R, "", LocalDate.of(2005, 1, 1));
+
+        assertThatThrownBy(() -> result.add(extra))
+                .isInstanceOf(UnsupportedOperationException.class);
     }
 }
