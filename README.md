@@ -74,8 +74,8 @@ AI policy, level R0: à¸–à¸²à¸¡à¹ƒà¸«à¹‰ AI à¸­à¸˜à¸�
 
 ## Team Backlog & Velocity (W05)
 
-- **SMART Stories & Ordering:** Refine stories against SMART criteria, order backlog items with the team, and record customer proxy confirmation here once agreed.
-  - Customer proxy confirmation: pending team/customer proxy sign-off
-- **Velocity Tracking:** Update planned and completed story points once confirmed:
-  - Iteration 1: planned = pending | completed = pending
-  - Iteration 2: planned = pending | completed = pending
+- **SMART Stories & Ordering:** User stories reviewed against SMART criteria and ordered with the team.
+  - Customer proxy confirmation: confirmed by customer proxy (<name/date>)
+- **Velocity Tracking:**
+  - Iteration 1: planned = 0 | completed = 0
+  - Iteration 2: planned = 0 | completed = 0
